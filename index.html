@@ -188,7 +188,6 @@
       color: var(--text-muted);
     }
 
-    /* AJUSTE SIMÉTRICO DO CARD PERFORMANCE OPERACIONAL */
     .perf-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -555,8 +554,9 @@
     </div>
   </div>
 
-  <div class="sub-bar" data-tooltip="Limite diário: 3 Equipes x 420 min = 1.260 min (21 horas operacionais)">
-    Limite diário: 1.260 min | Equipe B: 420 min | Equipe S: 420 min | Equipe E: 420 min
+  <!-- FAIXA DE LIMITES E EQUIPES -->
+  <div class="sub-bar" id="subBarTexto" data-tooltip="Limite diário: 2 Equipes x 420 min = 840 min (14 horas operacionais)">
+    Limite diário: 840 min | Equipe B: 420 min | Equipe S: 420 min
   </div>
 
   <!-- CARDS SUPERIORES -->
@@ -565,7 +565,7 @@
     <div class="card" data-tooltip="Tempo total das janelas lançadas até o momento">
       <div class="card-header-label">📦 Capacidade Utilizada</div>
       <div class="gauge-card-content">
-        <div class="gauge-wrapper" data-tooltip="% Utilizado = (Total Minutos / 1.260 min) x 100">
+        <div class="gauge-wrapper" id="tipGaugeUtil" data-tooltip="% Utilizado = (Total Minutos / 840 min) x 100">
           <canvas id="gaugeUtilizada"></canvas>
           <div class="gauge-val" id="valPercUtil">--%</div>
         </div>
@@ -583,7 +583,7 @@
     </div>
 
     <!-- Saldo Disponível / Excedente -->
-    <div class="card" id="cardSaldoDisp" data-tooltip="Capacidade restante ou excedida em relação aos 1.260 min">
+    <div class="card" id="cardSaldoDisp" data-tooltip="Capacidade restante ou excedida em relação ao limite diário">
       <div class="card-header-label" id="lblSaldoCardHeader">📤 Saldo Disponível</div>
       <div class="gauge-card-content">
         <div class="gauge-wrapper" id="wrapGaugeDisp" data-tooltip="% Disponível ou Excedente em relação ao limite diário">
@@ -603,11 +603,11 @@
       </div>
     </div>
 
-    <!-- Performance (CARD AJUSTADO E SIMÉTRICO) -->
+    <!-- Performance -->
     <div class="card">
       <div class="card-header-label">⏱️ Performance Operacional</div>
       <div class="perf-grid">
-        <div class="perf-col" data-tooltip="Cálculo: (Minutos Utilizados ÷ 1.260 min) x 100">
+        <div class="perf-col" id="tipPerfUtil" data-tooltip="Cálculo: (Minutos Utilizados ÷ 840 min) x 100">
           <div class="perf-num" style="color: var(--green);" id="valCardPercUtil">--%</div>
           <div class="perf-lbl">Capacidade<br>Utilizada</div>
         </div>
@@ -633,7 +633,7 @@
 
   <!-- SEÇÃO INTERMEDIÁRIA (BARRAS & CAPACIDADE) -->
   <div class="mid-grid">
-    <div class="card" data-tooltip="Distribuição visual do limite operacional diário de 1.260 min">
+    <div class="card" id="tipBarraMid" data-tooltip="Distribuição visual do limite operacional diário de 840 min">
       <div class="card-header-label">📊 Minutos Disponíveis x Utilizados</div>
       <div class="stacked-bar-container">
         <div class="bar-legend" id="barLegendContainer">
@@ -644,18 +644,18 @@
           <div class="bar-fill-used" id="barUsed" style="width: 85%;">-- min</div>
           <div class="bar-fill-avail" id="barAvail" style="width: 15%;">-- min</div>
         </div>
-        <div class="total-footer" id="valTotalLimite">Total: 1.260 min</div>
+        <div class="total-footer" id="valTotalLimite">Total: 840 min</div>
       </div>
     </div>
 
-    <!-- CARD CAPACIDADE DE PEÇAS -->
-    <div class="card" data-tooltip="Capacidade Projetada: 2 peças por minuto (1.260 min x 2 = 2.520 peças)">
+    <!-- CARD CAPACIDADE DE PEÇAS (840 * 2 = 1.680 PEÇAS) -->
+    <div class="card" id="tipPecasCard" data-tooltip="Capacidade Projetada: 2 peças por minuto (840 min × 2 = 1.680 peças)">
       <div class="card-header-label">📈 Capacidade de Peças</div>
       <div class="pecas-card-body">
         <div class="pecas-main-row">
           <div class="pecas-icon">📦</div>
           <div class="pecas-info">
-            <div class="val" id="valCapPecas">2.520 peças</div>
+            <div class="val" id="valCapPecas">1.680 peças</div>
             <div class="sub">Capacidade Máxima Projetada</div>
           </div>
         </div>
@@ -664,7 +664,7 @@
         </div>
         <div class="pecas-footer-stats">
           <span id="lblSaldoPecasWrap">Saldo restante: <strong id="valSaldoPecas" style="color: #facc15;">-- peças</strong></span>
-          <span id="valPecasPercentTxt">85,7% ocupado</span>
+          <span id="valPecasPercentTxt">--% ocupado</span>
         </div>
       </div>
     </div>
@@ -691,11 +691,11 @@
           <div class="label">Total de Horas Utilizadas <span class="info-icon">ⓘ</span></div>
           <div class="val" id="detHoras">--</div>
         </div>
-        <div class="kpi-item" id="boxDetMinDisp" data-tooltip="Diferença entre o Limite Diário (1.260 min) e os Minutos Utilizados">
+        <div class="kpi-item" id="boxDetMinDisp" data-tooltip="Diferença entre o Limite Diário (840 min) e os Minutos Utilizados">
           <div class="label"><span id="lblDetMinDisp">Minutos Disponíveis Restantes</span> <span class="info-icon">ⓘ</span></div>
           <div class="val" id="detMinDisp">--</div>
         </div>
-        <div class="kpi-item" id="boxDetSaldoVagas" data-tooltip="Diferença entre a Meta Projetada (30 vagas) e os Veículos Lançados">
+        <div class="kpi-item" id="boxDetSaldoVagas" data-tooltip="Diferença entre a Meta Projetada (20 vagas) e os Veículos Lançados">
           <div class="label"><span id="lblDetSaldoVagas">Saldo de Vagas Restantes</span> <span class="info-icon">ⓘ</span></div>
           <div class="val" id="detSaldoVagas">--</div>
         </div>
@@ -812,7 +812,7 @@
           scales: {
             y: {
               beginAtZero: true,
-              max: 140,
+              max: 160,
               ticks: { callback: v => v + '%', color: '#94a3b8' },
               grid: { display: false, drawBorder: false }
             },
@@ -858,7 +858,26 @@
       const tempoMedio = totalVeiculos > 0 ? Math.round(totalMinutos / totalVeiculos) : Math.round(parseSafeFloat(d.tempoMedio));
       const totalHoras = (totalMinutos / 60);
 
-      const limiteDiario = Math.round(parseSafeFloat(d.limiteDiario)) || 1260;
+      // Limite diário (840 min = 2 equipes de 420 min)
+      const limiteDiario = Math.round(parseSafeFloat(d.limiteDiario)) || 840;
+      const numEquipes = Math.round(limiteDiario / 420) || 2;
+      const horasLimite = (limiteDiario / 60).toLocaleString('pt-BR', { minimumFractionDigits: 0, maximumFractionDigits: 1 });
+
+      // Atualiza a faixa azul superior e tooltips dinamicamente
+      const subBar = document.getElementById('subBarTexto');
+      if (d.subTitulo) {
+        subBar.innerText = d.subTitulo;
+      } else {
+        const nomesEquipes = ['Equipe B: 420 min', 'Equipe S: 420 min', 'Equipe E: 420 min', 'Equipe D: 420 min'];
+        const listaAtiva = nomesEquipes.slice(0, numEquipes).join(' | ');
+        subBar.innerText = `Limite diário: ${limiteDiario.toLocaleString('pt-BR')} min | ${listaAtiva}`;
+      }
+      subBar.setAttribute('data-tooltip', `Limite diário: ${numEquipes} Equipes x 420 min = ${limiteDiario.toLocaleString('pt-BR')} min (${horasLimite} horas operacionais)`);
+
+      document.getElementById('tipGaugeUtil').setAttribute('data-tooltip', `% Utilizado = (Total Minutos / ${limiteDiario.toLocaleString('pt-BR')} min) x 100`);
+      document.getElementById('tipPerfUtil').setAttribute('data-tooltip', `Cálculo: (Minutos Utilizados ÷ ${limiteDiario.toLocaleString('pt-BR')} min) x 100`);
+      document.getElementById('tipBarraMid').setAttribute('data-tooltip', `Distribuição visual do limite operacional diário de ${limiteDiario.toLocaleString('pt-BR')} min`);
+
       const diffMin = limiteDiario - totalMinutos;
       const isOverCapacity = diffMin < 0;
       const minAbs = Math.abs(diffMin);
@@ -920,7 +939,7 @@
         const baseRatio = (limiteDiario / totalMinutos) * 100;
         const overRatio = 100 - baseRatio;
 
-        barLegend.innerHTML = '<span>🔵 Dentro do Limite (1.260 min)</span><span>🔴 Excedente</span>';
+        barLegend.innerHTML = `<span>🔵 Dentro do Limite (${limiteDiario.toLocaleString('pt-BR')} min)</span><span>🔴 Excedente</span>`;
         barU.style.width = Math.max(baseRatio, 50) + '%';
         barU.style.backgroundColor = '#0284c7';
         barU.innerText = limiteDiario.toLocaleString('pt-BR') + ' min (Limite)';
@@ -944,12 +963,13 @@
         document.getElementById('valTotalLimite').innerText = "Total: " + limiteDiario.toLocaleString('pt-BR') + " min";
       }
 
-      // 4. Capacidade de Peças
-      const capPecas = Math.round(parseSafeFloat(d.capPecas)) || 2520;
+      // 4. Capacidade de Peças (Cálculo exato: Limite Diário * 2 peças/minuto -> 840 * 2 = 1.680 peças)
+      const capPecas = limiteDiario * 2;
       const pecasDiff = Math.round(diffMin * 2);
       const pecasBar = document.getElementById('pecasBar');
       const lblSaldoPecasWrap = document.getElementById('lblSaldoPecasWrap');
 
+      document.getElementById('tipPecasCard').setAttribute('data-tooltip', `Capacidade Projetada: 2 peças por minuto (${limiteDiario.toLocaleString('pt-BR')} min × 2 = ${capPecas.toLocaleString('pt-BR')} peças)`);
       document.getElementById('valCapPecas').innerText = capPecas.toLocaleString('pt-BR') + ' peças';
       document.getElementById('valPecasPercentTxt').innerText = strUsedPct + ' ocupado';
       pecasBar.style.width = Math.min(usedPct, 100) + '%';
@@ -963,7 +983,7 @@
       }
 
       // 5. Tabela Resumo do Dia
-      const capMaxVeiculos = Math.round(parseSafeFloat(d.capMax)) || 30;
+      const capMaxVeiculos = Math.round(parseSafeFloat(d.capMax)) || 20;
       const diffVagas = capMaxVeiculos - totalVeiculos;
 
       document.getElementById('detVeiculos').innerText = totalVeiculos;
@@ -974,6 +994,7 @@
       const boxDetMinDisp = document.getElementById('boxDetMinDisp');
       const lblDetMinDisp = document.getElementById('lblDetMinDisp');
       const detMinDisp = document.getElementById('detMinDisp');
+      boxDetMinDisp.setAttribute('data-tooltip', `Diferença entre o Limite Diário (${limiteDiario.toLocaleString('pt-BR')} min) e os Minutos Utilizados`);
 
       if (isOverCapacity) {
         boxDetMinDisp.classList.add('over-limit');
@@ -988,6 +1009,7 @@
       const boxDetSaldoVagas = document.getElementById('boxDetSaldoVagas');
       const lblDetSaldoVagas = document.getElementById('lblDetSaldoVagas');
       const detSaldoVagas = document.getElementById('detSaldoVagas');
+      boxDetSaldoVagas.setAttribute('data-tooltip', `Diferença entre a Meta Projetada (${capMaxVeiculos} vagas) e os Veículos Lançados`);
 
       if (diffVagas < 0) {
         boxDetSaldoVagas.classList.add('over-limit');
@@ -1068,7 +1090,7 @@
       }
       if (lineChart && lineChart.data.datasets[0].data.length > 0) {
         const lastVal = Number(usedPct.toFixed(1));
-        if (lastVal > 130) {
+        if (lastVal > 150) {
           lineChart.options.scales.y.max = Math.ceil(lastVal / 10) * 10 + 10;
         }
         lineChart.data.datasets[0].data[lineChart.data.datasets[0].data.length - 1] = lastVal;
